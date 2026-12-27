@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="A beautiful, responsive weather dashboard with live conditions and a 7-day forecast.">
+  <title>Atmos — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="midnight">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atmos home">
+        <span class="brand-mark">✦</span><span>atmos<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-actions">
+        <div class="theme-wrap">
+          <label class="sr-only" for="themeSelect">Choose theme</label>
+          <select id="themeSelect" class="theme-select" aria-label="Choose color theme">
+            <option value="midnight">Midnight</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+        <button class="unit-btn" type="button" aria-label="Switch temperature unit">°C <span>/</span> °F</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">WEATHER, MADE BEAUTIFUL</p>
+        <h1>Feel the <span>forecast.</span></h1>
+        <p class="intro-copy">A little clarity for whatever the sky has planned.</p>
+      </div>
+      <div class="date-chip"><span class="date-icon">◷</span><span id="todayDate">Your local forecast</span></div>
+    </section>
+
+    <form class="search" autocomplete="off">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="cityInput">Search city</label>
+      <input id="cityInput" name="city" type="search" placeholder="Search a city..." required>
+      <button class="locate" type="button" title="Use my location" aria-label="Use my location">◎</button>
+      <button class="search-submit" type="submit">Search <span>→</span></button>
+    </form>
+    <p class="status" role="status" aria-live="polite">Search for a city or use your location to see the forecast.</p>
+
+    <section class="weather-layout results" hidden aria-label="Weather results">
+      <article class="hero-card panel">
+        <div class="hero-top">
+          <div><p class="eyebrow">CURRENT WEATHER</p><h2 class="place">—</h2><p class="local-time" id="localTime">Local conditions</p></div>
+          <span class="live-pill"><i></i> LIVE</span>
+        </div>
+        <div class="hero-weather">
+          <div class="weather-symbol" aria-hidden="true">☀️</div>
+          <div><div class="temp">—</div><p class="summary">—</p></div>
+        </div>
+        <p class="feels-line">Feels like <strong class="feels">—</strong></p>
+        <div class="hero-divider"></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-icon">◌</span><div><span class="metric-label">Humidity</span><strong class="humidity">—</strong></div></div>
+          <div class="metric"><span class="metric-icon">≋</span><div><span class="metric-label">Wind speed</span><strong class="wind">—</strong></div></div>
+          <div class="metric"><span class="metric-icon">☂</span><div><span class="metric-label">Rain chance</span><strong class="rain-now">—</strong></div></div>
+        </div>
+      </article>
+
+      <aside class="side-card panel">
+        <div class="section-heading"><div><p class="eyebrow">A QUICK LOOK</p><h2>Today’s outlook</h2></div><span class="sun-icon">✧</span></div>
+        <p class="outlook-text">Here’s what to expect today.</p>
+        <div class="outlook-stats">
+          <div><span>High</span><strong class="today-high">—</strong></div>
+          <div><span>Low</span><strong class="today-low">—</strong></div>
+          <div><span>Rain chance</span><strong class="today-rain">—</strong></div>
+        </div>
+        <div class="tip"><span>✦</span><p class="weather-tip">Your weather companion, wherever you go.</p></div>
+      </aside>
+
+      <section class="forecast-section panel">
+        <div class="section-heading forecast-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="subtle-label">NEXT 7 DAYS</span></div>
+        <ul class="forecast"></ul>
+      </section>
+
+      <section class="hourly-section panel">
+        <div class="section-heading"><div><p class="eyebrow">THE NEXT HOURS</p><h2>Hourly forecast</h2></div><span class="subtle-label">UP NEXT</span></div>
+        <div class="hourly-list"></div>
+      </section>
+    </section>
+
+    <footer><span class="footer-brand">✦ atmos.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+  </main>
+</body>
+</html>
